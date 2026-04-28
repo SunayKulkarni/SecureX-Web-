@@ -1,4 +1,4 @@
-import { Shield, FileText, BarChart3, HardDrive, Zap } from 'lucide-react';
+import { Shield, FileText, BarChart3, HardDrive, Zap, ArrowRight, Lock } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -7,57 +7,96 @@ export default function LandingPage() {
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* Hero Section - Tool Selection */}
       <section className="hero-wrap">
         <div className="container">
-          <div className="hero">
-            <div className="hero-left">
-              <div className="hero-badge-wrap">
-                <div className="hero-badge">
-                  <Shield size={16} />
-                  NIST SP 800-88 Rev. 1 Compliant
+          <div className="tool-selector-header">
+            <h1>SecureX Platform</h1>
+            <p>Choose your data security solution</p>
+          </div>
+
+          <div className="tool-selector-grid">
+            {/* SecureWipe Tool */}
+            <div className="tool-card">
+              <div className="tool-card-header secure-wipe">
+                <div className="tool-icon-bg">
+                  <FileText size={32} />
                 </div>
+                <h2>SecureWipe</h2>
               </div>
-              <h1>
-                Certified <em>data wiping</em> you can trust
-              </h1>
-              <p>
-                Securely wipe drives with cryptographic verification. Get instant digital certificates for every sanitization with our NIST-compliant platform.
-              </p>
-              <div className="hero-buttons">
+              <div className="tool-card-content">
+                <p className="tool-description">
+                  Securely wipe and destroy data with cryptographic verification and digital certificates.
+                </p>
+                <ul className="tool-features">
+                  <li>
+                    <Shield size={16} />
+                    Certified data destruction
+                  </li>
+                  <li>
+                    <Zap size={16} />
+                    NIST SP 800-88 compliant
+                  </li>
+                  <li>
+                    <BarChart3 size={16} />
+                    Track wipe history
+                  </li>
+                  <li>
+                    <FileText size={16} />
+                    Digital certificates
+                  </li>
+                </ul>
+              </div>
+              <div className="tool-card-footer">
                 {isAuthenticated ? (
-                  <>
-                    <NavLink to="/dashboard" className="btn btn-primary">
-                      Go to Dashboard
-                    </NavLink>
-                    <NavLink to="/verify" className="btn btn-outline">
-                      Verify Certificate
-                    </NavLink>
-                  </>
+                  <NavLink to="/dashboard" className="btn btn-primary btn-full">
+                    Go to SecureWipe
+                    <ArrowRight size={16} />
+                  </NavLink>
                 ) : (
-                  <>
-                    <NavLink to="/signup" className="btn btn-primary">
-                      Get Started Free
-                    </NavLink>
-                    <NavLink to="/verify" className="btn btn-outline">
-                      Verify Certificate
-                    </NavLink>
-                  </>
+                  <NavLink to="/signup" className="btn btn-primary btn-full">
+                    Get Started with SecureWipe
+                    <ArrowRight size={16} />
+                  </NavLink>
                 )}
               </div>
-              <div className="hero-badges">
-                <div className="hero-badge">
-                  <HardDrive size={16} />
-                  Cross-Platform Support
+            </div>
+
+            {/* Recovery Tool */}
+            <div className="tool-card">
+              <div className="tool-card-header secure-recovery">
+                <div className="tool-icon-bg">
+                  <Lock size={32} />
                 </div>
-                <div className="hero-badge">
-                  <Zap size={16} />
-                  Offline Bootable
-                </div>
-                <div className="hero-badge">
-                  <FileText size={16} />
-                  Digital Certificates
-                </div>
+                <h2>SecureRecover</h2>
+              </div>
+              <div className="tool-card-content">
+                <p className="tool-description">
+                  Safely recover and restore data with enhanced security protocols and verification.
+                </p>
+                <ul className="tool-features">
+                  <li>
+                    <Lock size={16} />
+                    Secure recovery protocols
+                  </li>
+                  <li>
+                    <Shield size={16} />
+                    Data integrity verification
+                  </li>
+                  <li>
+                    <BarChart3 size={16} />
+                    Recovery monitoring
+                  </li>
+                  <li>
+                    <FileText size={16} />
+                    Recovery reports
+                  </li>
+                </ul>
+              </div>
+              <div className="tool-card-footer">
+                <button className="btn btn-secondary btn-full" disabled>
+                  Coming Soon
+                </button>
               </div>
             </div>
           </div>
@@ -68,8 +107,8 @@ export default function LandingPage() {
       <section id="features" className="section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Why SecureWipe?</h2>
-            <p className="section-subtitle">Everything you need for certified data sanitization</p>
+            <h2 className="section-title">Enterprise Security Solutions</h2>
+            <p className="section-subtitle">Comprehensive tools for data protection and recovery</p>
           </div>
 
           <div className="feature-grid">
@@ -77,24 +116,24 @@ export default function LandingPage() {
               <div className="feature-icon">
                 <Shield size={24} />
               </div>
-              <h3>Cryptographic Verification</h3>
-              <p>Every wipe generates an SHA-256 digital certificate proving secure data destruction.</p>
+              <h3>Military-Grade Encryption</h3>
+              <p>Industry-leading encryption standards for maximum data protection and secure operations.</p>
             </div>
 
             <div className="feature-card card">
               <div className="feature-icon">
                 <BarChart3 size={24} />
               </div>
-              <h3>Wipe History Monitoring</h3>
-              <p>Track all sanitization activities with timestamps, methods, and verification status.</p>
+              <h3>Comprehensive Auditing</h3>
+              <p>Track all activities with detailed logs, timestamps, and verification status for compliance.</p>
             </div>
 
             <div className="feature-card card">
               <div className="feature-icon">
                 <FileText size={24} />
               </div>
-              <h3>Comprehensive Auditing</h3>
-              <p>Export detailed reports for compliance with NIST SP 800-88 Rev. 1 standards.</p>
+              <h3>Compliance Reports</h3>
+              <p>Export detailed reports for NIST, HIPAA, GDPR, and other regulatory compliance standards.</p>
             </div>
           </div>
         </div>

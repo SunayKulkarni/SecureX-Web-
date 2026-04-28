@@ -1,15 +1,19 @@
 import { LogOut } from 'lucide-react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Header() {
   const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     logout();
     navigate('/');
   };
+
+  // Show minimal header on home page
+  const isHome = location.pathname === '/';
 
   return (
     <header className="nav-container">
@@ -21,49 +25,43 @@ export default function Header() {
               <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-            <span>SecureWipe</span>
+            <span>SecureX</span>
           </NavLink>
 
-          <ul className="nav-links">
-            <li>
-              <NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/faq" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                FAQ
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/verify" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Verify
-              </NavLink>
-            </li>
-          </ul>
+          {!isHome && (
+            <>
+              <ul className="nav-links">
+                <li>
+                  <NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                    Home
+                  </NavLink>
+                </li>
+              </ul>
 
-          <div className="nav-actions">
-            {isAuthenticated ? (
-              <>
-                <NavLink to="/dashboard" className="btn btn-secondary">
-                  Dashboard
-                </NavLink>
-                <button onClick={handleLogout} className="btn btn-primary">
-                  <LogOut size={16} />
-                  <span>Logout</span>
-                </button>
-              </>
-            ) : (
-              <>
-                <NavLink to="/login" className="btn btn-secondary">
-                  Login
-                </NavLink>
-                <NavLink to="/signup" className="btn btn-primary">
-                  Sign Up Free
-                </NavLink>
-              </>
-            )}
-          </div>
+              <div className="nav-actions">
+                {isAuthenticated ? (
+                  <>
+                    <NavLink to="/dashboard" className="btn btn-secondary">
+                      Dashboard
+                    </NavLink>
+                    <button onClick={handleLogout} className="btn btn-primary">
+                      <LogOut size={16} />
+                      <span>Logout</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <NavLink to="/login" className="btn btn-secondary">
+                      Login
+                    </NavLink>
+                    <NavLink to="/signup" className="btn btn-primary">
+                      Sign Up
+                    </NavLink>
+                  </>
+                )}
+              </div>
+            </>
+          )}
         </nav>
       </div>
     </header>
